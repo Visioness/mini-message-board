@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/styles.css">
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1 class="title"><%= title %></h1>
+
+    <div class="detailed">
+      <p class="message"><%= message.text %></p>
+
+      <hr class="separator">
+  
+      <span class="date">
+        <%= message.added.toLocaleDateString() %> - 
+        <%= message.added.toLocaleTimeString() %>
+      </span>
+  
+      <span class="author"><%= message.author %></span>
+    </div>
+
+    <a href="/">Back</a>
+  </body>
+</html>

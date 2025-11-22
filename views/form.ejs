@@ -1,0 +1,29 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/styles.css">
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1 class="title"><%= title %></h1>
+
+    <form class="message-form" action='/new' method="POST">
+      <h3 class="form-title"><%= formTitle %></h3>
+
+      <hr class="separator" />
+
+      <label for="message-input">
+        Message
+        <textarea id="message-input" name="message" autofocus placeholder="Your message..." required></textarea>
+      </label>
+
+      <label for="message-author">
+        Author
+        <input type="text" id="message-author" name="author" placeholder="John Doe" required/>
+      </label>      
+
+      <button type="submit" id="save">Save Message</button>
+    </form>
+
+    <a href="/">Cancel</a>
+  </body>
+</html>

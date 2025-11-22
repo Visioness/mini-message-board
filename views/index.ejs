@@ -1,27 +1,36 @@
 <html>
-  <link rel="stylesheet" href="/styles.css" />
+  <head>
+    <link rel="stylesheet" href="/styles.css" />
+    <title><%= title %></title>
+  </head>
   <body>
     <h1 class="title"><%= title %></h1>
 
     <% if (locals.messages) { %>
       <% if (messages.length > 0) { %>
-      <ul class="message-board">
-        <% messages.forEach(message => { %>
-        <li class="message-container">
-          <p class="message"><%= message.text %></p>
-          <hr class="separator" />
-          <span class="date">
-            <%= message.added.toLocaleDateString() %> - 
-            <%= message.added.toLocaleTimeString() %>
-          </span>
-          <span class="author"><%= message.author %></span>
-        </li>
-        <% }) %>
-      </ul>
+        <ul class="message-board">
+          <% messages.forEach(message => { %>
+            <li class="message-container">
+              <p class="message"><%= message.text %></p>
+              
+              <hr class="separator" />
+              
+              <span class="date">
+                <%= message.added.toLocaleDateString() %> - 
+                <%= message.added.toLocaleTimeString() %>
+              </span>
+              
+              <span class="author"><%= message.author %></span>
+              <a class="open-message" href="/message/<%= message.id %>">></a>
+            </li>
+          <% }) %>
+        </ul>
     
       <% } else { %>
         <p class="no-messages">No messages yet. Be the first to add a message!</p>
       <% } %>
+
+      <a href="/new">Add New Message</a>
     <% } %>
     
     <% if (locals.error) { %>
