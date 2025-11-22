@@ -1,0 +1,31 @@
+<html>
+  <link rel="stylesheet" href="/styles.css" />
+  <body>
+    <h1 class="title"><%= title %></h1>
+
+    <% if (locals.messages) { %>
+      <% if (messages.length > 0) { %>
+      <ul class="message-board">
+        <% messages.forEach(message => { %>
+        <li class="message-container">
+          <p class="message"><%= message.text %></p>
+          <hr class="separator" />
+          <span class="date">
+            <%= message.added.toLocaleDateString() %> - 
+            <%= message.added.toLocaleTimeString() %>
+          </span>
+          <span class="author"><%= message.author %></span>
+        </li>
+        <% }) %>
+      </ul>
+    
+      <% } else { %>
+        <p class="no-messages">No messages yet. Be the first to add a message!</p>
+      <% } %>
+    <% } %>
+    
+    <% if (locals.error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+  </body>
+</html>
